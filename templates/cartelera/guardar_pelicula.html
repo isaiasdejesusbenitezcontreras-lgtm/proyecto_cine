@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar película</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Registrar película</h1>
+
+        <form method="POST" enctype="multipart/form-data" id="formularioPelicula">
+
+            {% csrf_token %}
+
+            <label>Título de la película:</label>
+
+            <input type="text" name="titulo" placeholder="Ingrese el título" required>
+
+            <label>Imagen de la película:</label>
+
+            <input type="file" name="imagen" id="imagen" accept="image/*" required>
+            <img id="vistaPrevia" src="" alt="Vista previa" style="display:none; width:200px; margin-top:15px;">
+
+            <button type="submit">
+                Publicar película
+            </button>
+
+        </form>
+
+        <a href="{% url 'inicio' %}" class="boton-volver">
+            Volver al inicio
+        </a>
+
+        {% if mensaje %}
+        <p>{{ mensaje }}</p>
+        {% endif %}
+
+    </div>
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cine - Inicio</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Cartelera de Cine</h1>
+
+        <p>Bienvenido a nuestro sistema de películas.</p>
+
+        <br>
+
+        <a href="{% url 'ver_peliculas' %}">
+            <button type="button">Ver cartelera</button>
+        </a>
+
+        <a href="{% url 'guardar_pelicula' %}">
+            <button type="button">Administrar películas</button>
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+/* CONFIGURACION GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #10131c;
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* CONTENEDOR DEL FORMULARIO */
+
+.contenedor {
+    width: 90%;
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #1c2230;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.contenedor h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #f5c518;
+}
+
+
+/* FORMULARIOS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background-color: #10131c;
+    color: white;
+}
+
+button {
+    padding: 12px;
+    background-color: #f5c518;
+    color: #10131c;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #d9ad00;
+}
+
+
+/* CARTELERA */
+
+h1 {
+    text-align: center;
+    margin: 35px 0;
+    color: #f5c518;
+}
+
+.contenedor-peliculas {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding-bottom: 40px;
+}
+
+.pelicula {
+    background-color: #1c2230;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.pelicula:hover {
+    transform: translateY(-7px);
+}
+
+.pelicula img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.pelicula h2 {
+    padding: 15px;
+    font-size: 18px;
+}
+
+
+.volver {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.volver a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f5c518;
+    color: #10131c;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.volver a:hover {
+    background-color: #d9ad00;
+}
+
+.boton-volver {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #343d50;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.boton-volver:hover {
+    background-color: #46536b;
+}
+
+.boton-editar {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 20px;
+    background-color: #f5c518;
+    color: #10131c;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.boton-editar:hover {
+    background-color: #d9ad00;
+}

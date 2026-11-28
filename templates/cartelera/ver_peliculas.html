@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera de películas</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <h1>Cartelera de películas</h1>
+
+    <div class="volver">
+        <a href="{% url 'inicio' %}">Volver al inicio</a>
+    </div>
+
+    <div class="contenedor-peliculas">
+
+        {% for pelicula in peliculas %}
+
+        <div class="pelicula">
+
+            <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+
+            <h2>{{ pelicula.titulo }}</h2>
+
+            <a href="{% url 'editar_pelicula' pelicula.id %}" class="boton-editar">
+                Editar película
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No hay películas disponibles en cartelera.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
