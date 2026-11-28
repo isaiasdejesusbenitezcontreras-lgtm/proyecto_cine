@@ -10,85 +10,210 @@
 
     <title>Cine Benítez | Cartelera</title>
 
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 
 <body>
 
-    <header class="encabezado">
-        <div class="marca">
-            <img src="{% static 'img/logo_cine.jpg' %}" alt="Logo Cine Benítez">
-            <h1>CINE BENÍTEZ</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cine">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-3" href="{% url 'inicio' %}">
+                <img src="{% static 'img/logo_cine.jpg' %}"
+                     alt="Logo Cine Benítez"
+                     width="48"
+                     height="48"
+                     class="logo-cine">
+
+                <span class="fw-bold">CINE <span class="texto-rojo">BENÍTEZ</span></span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuNavegacion"
+                    aria-controls="menuNavegacion"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'inicio' %}">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'ver_peliculas' %}">Cartelera</a>
+                    </li>
+
+                </ul>
+
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <main class="pagina-cartelera">
 
-        <section class="titulo-cartelera">
-            <span class="etiqueta">DESCUBRE Y DISFRUTA</span>
-            <h2>Nuestra cartelera</h2>
-            <p>Encuentra tus películas favoritas y disfruta de cada historia.</p>
-        </section>
+    <!-- CONTENIDO -->
+    <main class="container py-5">
 
-        <div class="volver">
-            <a href="{% url 'inicio' %}">← Volver al inicio</a>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+            <div>
+                <span class="etiqueta-cine">CINE BENÍTEZ</span>
+
+                <h1 class="fw-bold mt-2">
+                    Nuestra <span class="texto-rojo">cartelera</span>
+                </h1>
+
+                <p class="texto-secundario mb-0">
+                    Descubre las películas disponibles y disfruta de sus videos.
+                </p>
+            </div>
+
+            {% if es_admin %}
+            <a href="{% url 'guardar_pelicula' %}" class="btn btn-cine">
+                + Agregar película
+            </a>
+            {% endif %}
+
         </div>
 
-        <section class="contenedor-peliculas">
+
+        <!-- PELÍCULAS -->
+        <div class="row g-4">
 
             {% for pelicula in peliculas %}
 
-                <article class="pelicula">
+            <div class="col-sm-6 col-lg-4 col-xl-3">
 
-                    <div class="imagen-pelicula">
-                        <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+                <div class="card card-pelicula h-100">
+
+                    <!-- IMAGEN -->
+                    <div class="contenedor-poster">
+
+                        <img src="{{ pelicula.imagen.url }}"
+                             class="poster-pelicula"
+                             alt="{{ pelicula.titulo }}">
+
                     </div>
 
-                    <div class="informacion-pelicula">
 
-                        <h3>{{ pelicula.titulo }}</h3>
+                    <!-- INFORMACIÓN -->
+                    <div class="card-body d-flex flex-column">
 
+                        <h5 class="card-title fw-bold">
+                            {{ pelicula.titulo }}
+                        </h5>
+
+                        <p class="texto-secundario small">
+                            Disponible en Cine Benítez
+                        </p>
+
+
+                        <!-- VIDEO -->
                         {% if pelicula.video %}
 
-                            <video controls preload="metadata">
-                                <source src="{{ pelicula.video.url }}">
+                        <div class="mt-2">
+
+                            <video class="video-pelicula"
+                                   controls
+                                   preload="metadata">
+
+                                <source src="{{ pelicula.video.url }}" type="video/mp4">
+
                                 Tu navegador no puede reproducir este video.
+
                             </video>
+
+                        </div>
 
                         {% else %}
 
-                            <p class="sin-video">
-                                Esta película todavía no tiene video.
-                            </p>
+                        <p class="mensaje-video mt-2">
+                            Este título no tiene video disponible.
+                        </p>
 
                         {% endif %}
 
+
+                        <!-- EDITAR: SOLO ADMINISTRADOR -->
                         {% if es_admin %}
-                            <a href="{% url 'editar_pelicula' pelicula.id %}" class="boton-editar">
-                                ✎ Editar película
-                            </a>
+
+                        <a href="{% url 'editar_pelicula' pelicula.id %}"
+                           class="btn btn-outline-danger mt-auto w-100">
+
+                            ✎ Editar película
+
+                        </a>
+
                         {% endif %}
 
                     </div>
 
-                </article>
+                </div>
+
+            </div>
 
             {% empty %}
 
-                <div class="cartelera-vacia">
-                    <h3>¡Próximamente!</h3>
-                    <p>Aún no tenemos películas disponibles.</p>
+            <div class="col-12">
+
+                <div class="mensaje-vacio text-center py-5">
+
+                    <div class="display-3 mb-3">🎬</div>
+
+                    <h3 class="fw-bold">Todavía no hay películas</h3>
+
+                    <p class="texto-secundario">
+                        Cuando se registren películas, aparecerán aquí.
+                    </p>
+
+                    {% if es_admin %}
+                    <a href="{% url 'guardar_pelicula' %}" class="btn btn-cine mt-3">
+                        Agregar primera película
+                    </a>
+                    {% endif %}
+
                 </div>
+
+            </div>
 
             {% endfor %}
 
-        </section>
+        </div>
 
     </main>
 
-    <footer class="pie-pagina">
-        <p>© 2026 Cine Benítez | Todos los derechos reservados</p>
+
+    <!-- FOOTER -->
+    <footer class="footer-cine py-4 mt-5">
+
+        <div class="container text-center">
+
+            <h5 class="fw-bold">
+                CINE <span class="texto-rojo">BENÍTEZ</span>
+            </h5>
+
+            <p class="mb-0">
+                © 2026 Cine Benítez | Todos los derechos reservados.
+            </p>
+
+        </div>
+
     </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
