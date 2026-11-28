@@ -6,6 +6,9 @@ class Pelicula(models.Model):
 
     imagen = models.ImageField(upload_to='peliculas/')
 
+    video = models.FileField(upload_to='peliculas/videos/',
+            blank=True, null=True)
+
     fecha_registro = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

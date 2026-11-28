@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -6,43 +7,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartelera de películas</title>
+
+    <title>Cine Benítez | Cartelera</title>
 
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 
 <body>
 
-    <h1>Cartelera de películas</h1>
+    <header class="encabezado">
+        <div class="marca">
+            <img src="{% static 'img/logo_cine.jpg' %}" alt="Logo Cine Benítez">
+            <h1>CINE BENÍTEZ</h1>
+        </div>
+    </header>
 
-    <div class="volver">
-        <a href="{% url 'inicio' %}">Volver al inicio</a>
-    </div>
+    <main class="pagina-cartelera">
 
-    <div class="contenedor-peliculas">
+        <section class="titulo-cartelera">
+            <span class="etiqueta">DESCUBRE Y DISFRUTA</span>
+            <h2>Nuestra cartelera</h2>
+            <p>Encuentra tus películas favoritas y disfruta de cada historia.</p>
+        </section>
 
-        {% for pelicula in peliculas %}
-
-        <div class="pelicula">
-
-            <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
-
-            <h2>{{ pelicula.titulo }}</h2>
-
-            <a href="{% url 'editar_pelicula' pelicula.id %}" class="boton-editar">
-                Editar película
-            </a>
-
+        <div class="volver">
+            <a href="{% url 'inicio' %}">← Volver al inicio</a>
         </div>
 
-        {% empty %}
+        <section class="contenedor-peliculas">
 
-        <p>No hay películas disponibles en cartelera.</p>
+            {% for pelicula in peliculas %}
 
-        {% endfor %}
+                <article class="pelicula">
 
-    </div>
+                    <div class="imagen-pelicula">
+                        <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+                    </div>
+
+                    <div class="informacion-pelicula">
+
+                        <h3>{{ pelicula.titulo }}</h3>
+
+                        {% if pelicula.video %}
+
+                            <video controls preload="metadata">
+                                <source src="{{ pelicula.video.url }}">
+                                Tu navegador no puede reproducir este video.
+                            </video>
+
+                        {% else %}
+
+                            <p class="sin-video">
+                                Esta película todavía no tiene video.
+                            </p>
+
+                        {% endif %}
+
+                        {% if es_admin %}
+                            <a href="{% url 'editar_pelicula' pelicula.id %}" class="boton-editar">
+                                ✎ Editar película
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="cartelera-vacia">
+                    <h3>¡Próximamente!</h3>
+                    <p>Aún no tenemos películas disponibles.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>© 2026 Cine Benítez | Todos los derechos reservados</p>
+    </footer>
 
 </body>
-
 </html>

@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -7,47 +8,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Registrar película</title>
+    <title>Cine Benítez | Registrar película</title>
 
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 
 <body>
 
-    <div class="contenedor">
+    <header class="encabezado">
+        <div class="marca">
+            <img src="{% static 'img/logo_cine.jpg' %}" alt="Logo Cine Benítez">
+            <h1>CINE BENÍTEZ</h1>
+        </div>
+    </header>
 
-        <h1>Registrar película</h1>
+    <main class="pagina-admin">
 
-        <form method="POST" enctype="multipart/form-data" id="formularioPelicula">
+        <div class="formulario-admin">
 
-            {% csrf_token %}
+            <div class="titulo-admin">
+                <span class="etiqueta">PANEL DE ADMINISTRACIÓN</span>
+                <h2>Registrar película</h2>
+                <p>Agrega una nueva película a nuestra cartelera.</p>
+            </div>
 
-            <label>Título de la película:</label>
+            <form method="POST" enctype="multipart/form-data" id="formularioPelicula">
 
-            <input type="text" name="titulo" placeholder="Ingrese el título" required>
+                {% csrf_token %}
 
-            <label>Imagen de la película:</label>
+                <div class="campo-formulario">
+                    <label for="titulo">Título de la película</label>
+                    <input
+                        type="text"
+                        name="titulo"
+                        id="titulo"
+                        placeholder="Ej. Avengers: Endgame"
+                        required>
+                </div>
 
-            <input type="file" name="imagen" id="imagen" accept="image/*" required>
-            <img id="vistaPrevia" src="" alt="Vista previa" style="display:none; width:200px; margin-top:15px;">
+                <div class="campo-formulario">
+                    <label for="imagen">Imagen de la película</label>
+                    <input
+                        type="file"
+                        name="imagen"
+                        id="imagen"
+                        accept="image/*"
+                        required>
 
-            <button type="submit">
-                Publicar película
-            </button>
+                    <div class="contenedor-preview">
+                        <img
+                            id="vistaPrevia"
+                            src=""
+                            alt="Vista previa"
+                            style="display:none;">
+                    </div>
+                </div>
 
-        </form>
+                <div class="campo-formulario">
+                    <label for="video">Video de la película</label>
+                    <input
+                        type="file"
+                        name="video"
+                        id="video"
+                        accept="video/mp4,video/webm,video/ogg"
+                        required>
 
-        <a href="{% url 'inicio' %}" class="boton-volver">
-            Volver al inicio
-        </a>
+                    <small>Formatos permitidos: MP4, WEBM y OGG.</small>
+                </div>
 
-        {% if mensaje %}
-        <p>{{ mensaje }}</p>
-        {% endif %}
+                <button type="submit" class="btn-publicar">
+                    Publicar película
+                </button>
 
-    </div>
+            </form>
+
+            {% if mensaje %}
+                <p class="mensaje-formulario">{{ mensaje }}</p>
+            {% endif %}
+
+            <a href="{% url 'inicio' %}" class="boton-volver">
+                ← Volver al inicio
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>© 2026 Cine Benítez | Todos los derechos reservados</p>
+    </footer>
+
     <script src="{% static 'js/scripts.js' %}"></script>
 
 </body>
-
 </html>

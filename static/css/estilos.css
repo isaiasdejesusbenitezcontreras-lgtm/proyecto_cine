@@ -1,164 +1,791 @@
 
-/* CONFIGURACION GENERAL */
+/* =====================================================
+   CINE BENÍTEZ - DISEÑO CINEMATOGRÁFICO PROFESIONAL
+===================================================== */
 
+/* VARIABLES */
+:root {
+    --fondo: #080b14;
+    --fondo-secundario: #101827;
+    --panel: #151f30;
+    --panel-hover: #1c2a40;
+    --dorado: #f5c518;
+    --dorado-claro: #ffe477;
+    --texto: #f5f7fa;
+    --texto-secundario: #aab5c5;
+    --borde: rgba(255, 255, 255, 0.09);
+    --sombra: 0 15px 40px rgba(0, 0, 0, 0.35);
+    --radio: 16px;
+    --transicion: all 0.3s ease;
+}
+
+/* CONFIGURACIÓN GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #10131c;
-    color: white;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at top, #18253b 0%, transparent 55%),
+        var(--fondo);
+    color: var(--texto);
     min-height: 100vh;
+    line-height: 1.6;
 }
 
-
-/* CONTENEDOR DEL FORMULARIO */
-
-.contenedor {
-    width: 90%;
-    max-width: 500px;
-    margin: 60px auto;
-    padding: 30px;
-    background-color: #1c2230;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+a {
+    transition: var(--transicion);
 }
 
-.contenedor h1 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #f5c518;
-}
-
-
-/* FORMULARIOS */
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-label {
-    font-weight: bold;
-}
-
+button,
 input {
-    padding: 12px;
-    border: 1px solid #444;
-    border-radius: 6px;
-    background-color: #10131c;
-    color: white;
+    font: inherit;
 }
 
-button {
-    padding: 12px;
-    background-color: #f5c518;
-    color: #10131c;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
+::selection {
+    background: var(--dorado);
+    color: #080b14;
 }
 
-button:hover {
-    background-color: #d9ad00;
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 17px 6%;
+    background: rgba(8, 11, 20, 0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(245, 197, 24, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
 }
 
+.marca {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
 
-/* CARTELERA */
+.marca img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+    padding: 4px;
+    box-shadow: 0 0 20px rgba(245, 197, 24, 0.15);
+}
 
-h1 {
+.marca h1 {
+    color: var(--dorado);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+/* =====================================================
+   ETIQUETAS Y TÍTULOS
+===================================================== */
+
+.etiqueta {
+    display: inline-block;
+    color: var(--dorado);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.titulo-cartelera {
     text-align: center;
-    margin: 35px 0;
-    color: #f5c518;
+    margin: 35px 0 45px;
+}
+
+.titulo-cartelera h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    color: var(--texto);
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+.titulo-cartelera p {
+    color: var(--texto-secundario);
+    font-size: 16px;
+}
+
+/* =====================================================
+   PÁGINA DE INICIO
+===================================================== */
+
+.inicio-cine {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.inicio-cine::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: rgba(245, 197, 24, 0.07);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.contenido-inicio {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    width: 100%;
+    text-align: center;
+    padding: 75px 45px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #19263b, #0e1523);
+    border: 1px solid rgba(245, 197, 24, 0.2);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+.contenido-inicio h2 {
+    color: white;
+    font-size: clamp(35px, 6vw, 60px);
+    line-height: 1.1;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.contenido-inicio p {
+    max-width: 600px;
+    margin: auto;
+    color: var(--texto-secundario);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.botones-inicio {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 38px;
+}
+
+/* =====================================================
+   BOTONES GENERALES
+===================================================== */
+
+.btn-principal,
+.btn-secundario,
+.btn-publicar,
+.boton-editar,
+.volver a,
+.boton-volver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 10px;
+    transition: var(--transicion);
+}
+
+.btn-principal {
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #ffe477, #e6ad00);
+    color: #111522;
+    box-shadow: 0 8px 25px rgba(245, 197, 24, 0.2);
+}
+
+.btn-principal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(245, 197, 24, 0.35);
+}
+
+.btn-secundario {
+    padding: 14px 26px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--dorado);
+    border: 1px solid rgba(245, 197, 24, 0.5);
+}
+
+.btn-secundario:hover {
+    background: var(--dorado);
+    color: #10131c;
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+   CARTELERA
+===================================================== */
+
+.pagina-cartelera {
+    min-height: 80vh;
+    padding: 35px 6% 70px;
 }
 
 .contenedor-peliculas {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-    padding-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1450px;
+    margin: auto;
 }
 
+/* TARJETAS DE PELÍCULAS */
+
 .pelicula {
-    background-color: #1c2230;
-    border-radius: 12px;
+    background: linear-gradient(155deg, #1a2639, #101827);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
     overflow: hidden;
-    text-align: center;
-    transition: transform 0.3s;
+    box-shadow: var(--sombra);
+    transition: var(--transicion);
+    position: relative;
 }
 
 .pelicula:hover {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
+    border-color: rgba(245, 197, 24, 0.55);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
 
-.pelicula img {
+.imagen-pelicula {
     width: 100%;
-    height: 320px;
+    height: 390px;
+    overflow: hidden;
+    position: relative;
+    background: #080b14;
+}
+
+.imagen-pelicula::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+}
+
+.imagen-pelicula img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    transition: transform 0.6s ease;
 }
 
-.pelicula h2 {
+.pelicula:hover .imagen-pelicula img {
+    transform: scale(1.08);
+}
+
+.informacion-pelicula {
+    padding: 22px;
+}
+
+.informacion-pelicula h3 {
+    color: var(--dorado-claro);
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 18px;
+    line-height: 1.3;
+}
+
+.informacion-pelicula video {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    border-radius: 12px;
+    background: #000;
+    border: 1px solid var(--borde);
+}
+
+.sin-video {
     padding: 15px;
-    font-size: 18px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
 }
 
+.cartelera-vacia {
+    grid-column: 1 / -1;
+    padding: 65px 25px;
+    text-align: center;
+    border: 1px dashed rgba(245, 197, 24, 0.4);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.cartelera-vacia h3 {
+    color: var(--dorado);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cartelera-vacia p {
+    color: var(--texto-secundario);
+}
+
+/* =====================================================
+   BOTÓN EDITAR
+===================================================== */
+
+.boton-editar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: linear-gradient(135deg, #ffe477, #e6ad00);
+    color: #10131c;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(245, 197, 24, 0.12);
+}
+
+.boton-editar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(245, 197, 24, 0.3);
+}
+
+/* =====================================================
+   BOTÓN VOLVER
+===================================================== */
 
 .volver {
-    width: 90%;
-    max-width: 1200px;
+    max-width: 1450px;
     margin: 0 auto 30px;
 }
 
 .volver a {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #f5c518;
-    color: #10131c;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+    padding: 11px 20px;
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--borde);
 }
 
 .volver a:hover {
-    background-color: #d9ad00;
+    background: var(--dorado);
+    color: #10131c;
+    transform: translateX(-4px);
 }
 
 .boton-volver {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    padding: 12px;
-    background-color: #343d50;
+    display: flex;
+    width: fit-content;
+    margin: 25px auto 0;
+    padding: 12px 25px;
+    background: #26354b;
     color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
 }
 
 .boton-volver:hover {
-    background-color: #46536b;
+    background: #354965;
+    transform: translateY(-3px);
 }
 
-.boton-editar {
-    display: inline-block;
-    margin: 0 0 20px;
-    padding: 10px 20px;
-    background-color: #f5c518;
+/* =====================================================
+   PANEL DE ADMINISTRACIÓN
+===================================================== */
+
+.pagina-admin {
+    min-height: 82vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    position: relative;
+}
+
+.formulario-admin {
+    width: 100%;
+    max-width: 680px;
+    padding: 42px;
+    background: linear-gradient(145deg, #19263b, #101827);
+    border: 1px solid rgba(245, 197, 24, 0.18);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.titulo-admin {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo-admin h2 {
+    font-size: 32px;
+    color: white;
+    margin: 12px 0;
+}
+
+.titulo-admin p {
+    color: var(--texto-secundario);
+}
+
+/* CAMPOS DE FORMULARIO */
+
+.campo-formulario {
+    margin-bottom: 25px;
+}
+
+.campo-formulario label {
+    display: block;
+    color: var(--dorado-claro);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.campo-formulario input[type="text"],
+.campo-formulario input[type="file"],
+.campo-formulario input[type="email"],
+.campo-formulario input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    color: white;
+    background: #0c1421;
+    border: 1px solid #34445b;
+    border-radius: 10px;
+    outline: none;
+    transition: var(--transicion);
+}
+
+.campo-formulario input:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.12);
+}
+
+.campo-formulario input[type="file"] {
+    cursor: pointer;
+}
+
+.campo-formulario input[type="file"]::file-selector-button {
+    padding: 9px 14px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 7px;
+    background: var(--dorado);
     color: #10131c;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+    font-weight: 800;
+    cursor: pointer;
 }
 
-.boton-editar:hover {
-    background-color: #d9ad00;
+.campo-formulario small {
+    display: block;
+    color: var(--texto-secundario);
+    margin-top: 9px;
+    font-size: 13px;
+}
+
+/* VISTA PREVIA */
+
+.contenedor-preview {
+    text-align: center;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#vistaPrevia {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    max-height: 300px;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 12px;
+    border: 2px solid var(--dorado);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* BOTÓN PUBLICAR */
+
+.btn-publicar {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    background: linear-gradient(135deg, #ffe477, #e6ad00);
+    color: #10131c;
+    box-shadow: 0 8px 20px rgba(245, 197, 24, 0.15);
+}
+
+.btn-publicar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(245, 197, 24, 0.3);
+}
+
+/* ARCHIVOS ACTUALES */
+
+.archivo-actual {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.archivo-actual img {
+    width: 100%;
+    max-width: 250px;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.video-actual {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    margin-top: 15px;
+    background: #000;
+    border-radius: 12px;
+}
+
+.mensaje-informativo {
+    padding: 15px;
+    color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+}
+
+.mensaje-formulario {
+    text-align: center;
+    margin-top: 20px;
+    padding: 13px;
+    color: var(--dorado-claro);
+    background: rgba(245, 197, 24, 0.08);
+    border: 1px solid rgba(245, 197, 24, 0.2);
+    border-radius: 10px;
+}
+
+/* =====================================================
+   FORMULARIOS GENERALES
+===================================================== */
+
+.contenedor {
+    width: 90%;
+    max-width: 520px;
+    margin: 60px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #19263b, #101827);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+}
+
+.contenedor h1 {
+    color: var(--dorado);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #0c1421;
+    border: 1px solid #34445b;
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.1);
+}
+
+button {
+    padding: 14px;
+    margin-top: 12px;
+    background: var(--dorado);
+    color: #10131c;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+button:hover {
+    background: var(--dorado-claro);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   PIE DE PÁGINA
+===================================================== */
+
+.pie-pagina {
+    padding: 25px 15px;
+    text-align: center;
+    color: #8491a4;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(5, 8, 15, 0.7);
+}
+
+/* =====================================================
+   ACCESIBILIDAD Y ANIMACIONES
+===================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--dorado-claro);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================================
+   DISEÑO RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .contenedor-peliculas {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+    }
+
+    .imagen-pelicula {
+        height: 340px;
+    }
+
+    .pagina-cartelera {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 13px 18px;
+    }
+
+    .marca {
+        gap: 12px;
+    }
+
+    .marca img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .marca h1 {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .contenido-inicio {
+        padding: 45px 22px;
+    }
+
+    .contenido-inicio h2 {
+        font-size: 34px;
+    }
+
+    .contenido-inicio p {
+        font-size: 15px;
+    }
+
+    .botones-inicio {
+        flex-direction: column;
+    }
+
+    .btn-principal,
+    .btn-secundario {
+        width: 100%;
+    }
+
+    .pagina-cartelera {
+        padding: 25px 16px 45px;
+    }
+
+    .titulo-cartelera {
+        margin: 25px 0 30px;
+    }
+
+    .titulo-cartelera h2 {
+        font-size: 31px;
+    }
+
+    .contenedor-peliculas {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .imagen-pelicula {
+        height: 380px;
+    }
+
+    .formulario-admin {
+        padding: 25px 20px;
+    }
+
+    .titulo-admin h2 {
+        font-size: 26px;
+    }
+
+    .contenedor {
+        padding: 25px 20px;
+    }
+
+    .volver {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .imagen-pelicula {
+        height: 300px;
+    }
+
+    .marca h1 {
+        font-size: 16px;
+    }
 }

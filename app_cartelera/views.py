@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import user_passes_test
 from .models import Pelicula
 from PIL import Image, UnidentifiedImageError
+import os
 
 
 def inicio(request):
@@ -23,8 +24,14 @@ def guardar_pelicula(request):
 
         titulo = request.POST.get('titulo')
         imagen = request.FILES.get('imagen')
+        video = request.FILES.get('video')
 
-        if titulo and imagen:
+        if titulo and imagen and video:
+
+            extension = os.path.splitext(video.name)[1].lower()
+            if extension in ['.mp4', '.webm', '.ogg']:
+                 mensaje = 'formato del video no permitido.'
+                 tipo = 'error'
 
             try:
                 imagen_abierta = Image.open(imagen)
@@ -34,8 +41,10 @@ def guardar_pelicula(request):
 
                 Pelicula.objects.create(
                     titulo=titulo,
-                    imagen=imagen
+                    imagen=imagen,
+                    video=video
                 )
+       
 
                 return redirect('guardar_pelicula')
 
@@ -57,15 +66,25 @@ def guardar_pelicula(request):
     )
 
 
-def ver_peliculas(request):
 
+def ver_peliculas(request):
     peliculas = Pelicula.objects.all().order_by('-fecha_registro')
+
+    es_admin = (
+        request.user.is_authenticated
+        and request.user.is_superuser
+    )
 
     return render(
         request,
         'cartelera/ver_peliculas.html',
-        {'peliculas': peliculas}
+        {
+            'peliculas': peliculas,
+            'es_admin': es_admin
+        }
     )
+
+
 
 
 @user_passes_test(
@@ -82,17 +101,50 @@ def editar_pelicula(request, id):
 
         titulo = request.POST.get('titulo')
         imagen = request.FILES.get('imagen')
+        video = request.FILES.get('video')
 
         if titulo:
 
-            pelicula.titulo = titulo
+            if video:
+                extension = os.path.splitext(video.name)[1].lower()
 
-            if imagen:
-                pelicula.imagen = imagen
+                if extension not in ['.mp4', '.webm', '.ogg']:
+                    mensaje = 'Formato de video no permitido.'
 
-            pelicula.save()
+                else:
+                    pelicula.titulo = titulo
 
-            return redirect('ver_peliculas')
+                    if imagen:
+                        try:
+                            imagen_abierta = Image.open(imagen)
+                            imagen_abierta.verify()
+                            imagen.seek(0)
+                            pelicula.imagen = imagen
+
+                        except (UnidentifiedImageError, OSError):
+                            mensaje = 'La imagen seleccionada no es válida.'
+
+                    if not mensaje:
+                        pelicula.video = video
+                        pelicula.save()
+                        return redirect('ver_peliculas')
+
+            else:
+                pelicula.titulo = titulo
+
+                if imagen:
+                    try:
+                        imagen_abierta = Image.open(imagen)
+                        imagen_abierta.verify()
+                        imagen.seek(0)
+                        pelicula.imagen = imagen
+
+                    except (UnidentifiedImageError, OSError):
+                        mensaje = 'La imagen seleccionada no es válida.'
+
+                if not mensaje:
+                    pelicula.save()
+                    return redirect('ver_peliculas')
 
         else:
             mensaje = 'El título es obligatorio.'
@@ -105,5 +157,6 @@ def editar_pelicula(request, id):
             'mensaje': mensaje
         }
     )
+
 
 
