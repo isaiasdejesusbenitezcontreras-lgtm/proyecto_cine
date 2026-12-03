@@ -103,7 +103,7 @@ def test_inicio(client):
 # ==========================================
 
 # Compruebo que la página donde muestro las películas funcione.
-def test_ver_peliculas(client):
+def test_ver_peliculas(client,db):
 
     # Realizo una solicitud para ingresar a la cartelera.
     respuesta = client.get(reverse('ver_peliculas'))
